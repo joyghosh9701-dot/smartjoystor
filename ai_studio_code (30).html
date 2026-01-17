@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartJoy Shop | Online Shopping Site</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --header-dark: #131921;
+            --header-light: #232f3e;
+            --bg-gray: #e3e6e6;
+            --white: #ffffff;
+            --orange: #febd69;
+            --btn-yellow: #ffd814;
+            --btn-hover: #f7ca00;
+            --link-blue: #007185;
+            --red-price: #B12704;
+            --text-main: #0F1111;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.2s; }
+        a:hover { color: var(--orange); }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; }
+
+        /* --- HEADER --- */
+        header { background: var(--header-dark); color: white; position: sticky; top: 0; z-index: 1000; }
+        
+        .nav-top {
+            display: flex; align-items: center; justify-content: space-between; padding: 10px 15px; height: 60px;
+        }
+        
+        .logo { font-size: 24px; font-weight: 700; letter-spacing: -1px; cursor: pointer; }
+        .logo span { color: var(--orange); }
+
+        .search-bar {
+            flex: 1; margin: 0 20px; display: flex; height: 40px; border-radius: 4px; overflow: hidden; max-width: 800px;
+        }
+        .search-bar input { flex: 1; padding: 0 10px; border: none; font-size: 15px; outline: none; }
+        .search-bar button { width: 45px; background: var(--orange); font-size: 18px; color: #333; transition: 0.2s; }
+        .search-bar button:hover { background: var(--btn-hover); }
+
+        .nav-right { display: flex; gap: 20px; align-items: center; font-size: 13px; }
+        .nav-item { cursor: pointer; }
+        .nav-item strong { display: block; font-size: 14px; }
+        
+        .cart-wrap { position: relative; display: flex; align-items: flex-end; font-weight: 700; cursor: pointer; }
+        .cart-wrap i { font-size: 28px; }
+        .cart-count { 
+            position: absolute; top: -8px; left: 11px; color: var(--orange); font-size: 16px; font-weight: 700; 
+        }
+
+        .sub-nav {
+            background: var(--header-light); color: white; padding: 8px 15px; font-size: 14px;
+            display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; align-items: center;
+        }
+        .menu-btn { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+
+        /* --- HERO BANNER --- */
+        .hero { position: relative; max-width: 100%; margin: 0 auto; cursor: pointer; }
+        .hero img { 
+            width: 100%; height: 350px; object-fit: cover; 
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0)); 
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0));
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .main-container {
+            max-width: 1450px; margin: -150px auto 20px; padding: 0 20px; 
+            position: relative; z-index: 10;
+            display: flex; flex-direction: column; gap: 25px;
+        }
+
+        /* --- QUAD CARD (Category Grids) --- */
+        .grid-layout {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        }
+        .card {
+            background: white; padding: 20px; height: 420px; display: flex; flex-direction: column;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .card h2 { font-size: 21px; font-weight: 700; margin-bottom: 15px; }
+        
+        .quad-images {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; flex: 1;
+        }
+        .q-item { cursor: pointer; }
+        .q-item img { 
+            width: 100%; height: 110px; object-fit: cover; 
+            margin-bottom: 5px; 
+        }
+        .q-item p { font-size: 12px; color: #555; }
+        .see-more { color: var(--link-blue); font-size: 13px; font-weight: 500; margin-top: auto; display: inline-block; }
+        .see-more:hover { color: #C7511F; text-decoration: underline; }
+
+        /* --- SLIDER SECTION --- */
+        .slider-box {
+            background: white; padding: 20px; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .slider-head { font-size: 22px; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 15px; }
+        .slider-head a { font-size: 14px; color: var(--link-blue); font-weight: 400; }
+        .slider-head a:hover { text-decoration: underline; color: #C7511F; }
+
+        .slider-row {
+            display: flex; gap: 20px; overflow-x: auto; padding: 10px 5px; 
+            scrollbar-width: thin; scroll-behavior: smooth;
+        }
+        .slider-row::-webkit-scrollbar { height: 6px; }
+        .slider-row::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+        /* --- PRODUCT CARD --- */
+        .product {
+            min-width: 240px; max-width: 240px; 
+            background: #fff; border: 1px solid #eee; padding: 15px; 
+            cursor: pointer; transition: 0.2s; border-radius: 4px;
+            display: flex; flex-direction: column;
+        }
+        .product:hover { box-shadow: 0 0 15px rgba(0,0,0,0.15); transform: translateY(-2px); }
+
+        .p-image {
+            height: 180px; width: 100%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 15px; background: #fff;
+        }
+        .p-image img { 
+            max-height: 100%; max-width: 100%; object-fit: contain; 
+        }
+
+        .badge-container { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
+        .badge { background: var(--red-price); color: white; font-size: 12px; padding: 4px 6px; font-weight: 700; border-radius: 2px; }
+        .deal-text { color: var(--red-price); font-size: 12px; font-weight: 700; }
+        
+        .price { font-size: 22px; font-weight: 500; margin-top: 5px; display: flex; align-items: flex-start; }
+        .price sup { font-size: 12px; top: -5px; position: relative; }
+        
+        .name { font-size: 14px; color: #333; line-height: 1.4; height: 40px; overflow: hidden; margin-top: 8px; font-weight: 400; }
+        .name:hover { color: var(--orange); }
+
+        .btn-add {
+            width: 100%; background: var(--btn-yellow); border-radius: 20px; 
+            padding: 8px; font-size: 13px; margin-top: 15px; font-weight: 500;
+            transition: 0.2s;
+        }
+        .btn-add:hover { background: var(--btn-hover); }
+        .btn-add:active { transform: scale(0.98); }
+
+        /* --- BANNER AD --- */
+        .banner-ad { margin: 10px 0; }
+        .banner-ad img { width: 100%; border-radius: 5px; cursor: pointer; object-fit: cover; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--header-light); color: white; text-align: center; margin-top: 40px; }
+        .back-top { background: #37475a; padding: 15px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .back-top:hover { background: #485769; }
+        
+        .footer-content { padding: 50px 0; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: 0 auto; text-align: left; }
+        .footer-col h3 { font-size: 16px; margin-bottom: 10px; color: #fff; }
+        .footer-col ul li { margin-bottom: 8px; font-size: 13px; color: #ddd; cursor: pointer; }
+        .footer-col ul li:hover { text-decoration: underline; }
+
+        .copyright { border-top: 1px solid #3a4553; padding: 20px; font-size: 12px; color: #ccc; margin-top: 20px; }
+
+        /* --- NOTIFICATION TOAST --- */
+        #toast {
+            visibility: hidden; min-width: 250px; background-color: #333; color: #fff;
+            text-align: center; border-radius: 4px; padding: 16px; position: fixed; z-index: 2000;
+            left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1200px) {
+            .grid-layout { grid-template-columns: repeat(2, 1fr); }
+            .card { height: auto; }
+            .main-container { margin-top: -80px; }
+            .hero img { height: 280px; }
+        }
+        @media (max-width: 768px) {
+            .nav-top { flex-wrap: wrap; height: auto; padding-bottom: 10px; }
+            .search-bar { order: 3; width: 100%; margin: 10px 0 0; min-width: 100%; }
+            .nav-right { gap: 10px; }
+            .nav-item { display: none; } /* Hide text links on small screens */
+            .cart-wrap { display: flex; }
+            
+            .grid-layout { grid-template-columns: 1fr; }
+            .hero img { height: 200px; mask-image: none; -webkit-mask-image: none; }
+            .main-container { margin-top: 10px; }
+            .footer-content { grid-template-columns: 1fr 1fr; padding: 20px; gap: 20px; }
+        }
+        @media (max-width: 480px) {
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="top">
+        <div class="nav-top">
+            <div class="logo">SmartJoy<span>.</span></div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-right">
+                <div class="nav-item">
+                    Hello, Guest<br><strong>Sign In</strong>
+                </div>
+                <div class="nav-item">
+                    Returns<br><strong>& Orders</strong>
+                </div>
+                <div class="cart-wrap" onclick="alert('Opening Cart...')">
+                    <i class="fas fa-shopping-cart"></i> 
+                    <span class="cart-count" id="count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-nav">
+            <div class="menu-btn"><i class="fas fa-bars"></i> All</div>
+            <a href="#">Mobiles</a>
+            <a href="#">Fashion</a>
+            <a href="#">Electronics</a>
+            <a href="#">Home & Kitchen</a>
+            <a href="#">New Releases</a>
+            <a href="#">Computers</a>
+            <a href="#">Toys & Games</a>
+            <a href="#">Coupons</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <!-- Using a reliable image placeholder -->
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=2000&auto=format&fit=crop" alt="Big Sale Banner">
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-container">
+
+        <!-- 1. CATEGORY GRID (4 Cards) -->
+        <div class="grid-layout">
+            <div class="card">
+                <h2>Pick up where you left off</h2>
+                <div class="quad-images">
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=300&auto=format&fit=crop"><p>Shoes</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=300&auto=format&fit=crop"><p>Running</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=300&auto=format&fit=crop"><p>Watches</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=300&auto=format&fit=crop"><p>Headsets</p></div>
+                </div>
+                <a href="#" class="see-more">View your history</a>
+            </div>
+
+            <div class="card">
+                <h2>Revamp your home</h2>
+                <div class="quad-images">
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=300&auto=format&fit=crop"><p>Kitchen</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=300&auto=format&fit=crop"><p>Appliances</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=300&auto=format&fit=crop"><p>Decor</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1522758971460-1d21eed7dc1d?q=80&w=300&auto=format&fit=crop"><p>Furniture</p></div>
+                </div>
+                <a href="#" class="see-more">Shop home products</a>
+            </div>
+
+            <div class="card">
+                <h2>Top Electronics</h2>
+                <div class="quad-images">
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=300&auto=format&fit=crop"><p>Laptops</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=300&auto=format&fit=crop"><p>Monitors</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=300&auto=format&fit=crop"><p>Smart Watch</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=300&auto=format&fit=crop"><p>Tablets</p></div>
+                </div>
+                <a href="#" class="see-more">See all electronics</a>
+            </div>
+
+            <div class="card">
+                <h2>Fashion Trends</h2>
+                <div class="quad-images">
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=300&auto=format&fit=crop"><p>Women</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1617137968427-b28d44451c57?q=80&w=300&auto=format&fit=crop"><p>Men</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=300&auto=format&fit=crop"><p>Bags</p></div>
+                    <div class="q-item"><img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?q=80&w=300&auto=format&fit=crop"><p>Perfumes</p></div>
+                </div>
+                <a href="#" class="see-more">Explore fashion</a>
+            </div>
+        </div>
+
+        <!-- 2. SMARTPHONES SLIDER -->
+        <div class="slider-box">
+            <div class="slider-head">Blockbuster Deals on Mobiles <a href="#">See all deals</a></div>
+            <div class="slider-row">
+                
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="badge-container"><span class="badge">18% off</span> <span class="deal-text">Deal</span></div>
+                    <div class="price"><sup>₹</sup>65,999</div>
+                    <div class="name">Apple iPhone 14 (128 GB) - Midnight</div>
+                    <button class="btn-add" onclick="addToCart('iPhone 14')">Add to Cart</button>
+                </div>
+
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="badge-container"><span class="badge">30% off</span> <span class="deal-text">Limited</span></div>
+                    <div class="price"><sup>₹</sup>12,999</div>
+                    <div class="name">Samsung Galaxy M14 5G</div>
+                    <button class="btn-add" onclick="addToCart('Samsung Galaxy M14')">Add to Cart</button>
+                </div>
+
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="badge-container"><span class="badge">25% off</span></div>
+                    <div class="price"><sup>₹</sup>28,999</div>
+                    <div class="name">OnePlus Nord CE 3 Lite</div>
+                    <button class="btn-add" onclick="addToCart('OnePlus Nord')">Add to Cart</button>
+                </div>
+
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff23?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="badge-container"><span class="badge">40% off</span> <span class="deal-text">Hot</span></div>
+                    <div class="price"><sup>₹</sup>35,999</div>
+                    <div class="name">Google Pixel 6a 5G</div>
+                    <button class="btn-add" onclick="addToCart('Pixel 6a')">Add to Cart</button>
+                </div>
+
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1596742578443-7682e525c489?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="badge-container"><span class="badge">20% off</span></div>
+                    <div class="price"><sup>₹</sup>15,499</div>
+                    <div class="name">Redmi Note 12 5G</div>
+                    <button class="btn-add" onclick="addToCart('Redmi Note 12')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. BANNER AD -->
+        <div class="banner-ad">
+            <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?q=80&w=1400&auto=format&fit=crop" style="height:250px;">
+        </div>
+
+        <!-- 4. MEN'S FASHION -->
+        <div class="slider-box">
+            <div class="slider-head">Men's Style Updates <a href="#">Explore</a></div>
+            <div class="slider-row">
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="price"><sup>₹</sup>499</div>
+                    <div class="name">Cotton Crew Neck T-Shirt</div>
+                    <button class="btn-add" onclick="addToCart('T-Shirt')">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1617137968427-b28d44451c57?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="price"><sup>₹</sup>1,499</div>
+                    <div class="name">Classic Formal Shirt White</div>
+                    <button class="btn-add" onclick="addToCart('Formal Shirt')">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="price"><sup>₹</sup>3,999</div>
+                    <div class="name">Genuine Leather Jacket</div>
+                    <button class="btn-add" onclick="addToCart('Leather Jacket')">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="price"><sup>₹</sup>1,999</div>
+                    <div class="name">Sport Running Shoes</div>
+                    <button class="btn-add" onclick="addToCart('Running Shoes')">Add to Cart</button>
+                </div>
+                 <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="price"><sup>₹</sup>12,999</div>
+                    <div class="name">Luxury Chronograph Watch</div>
+                    <button class="btn-add" onclick="addToCart('Luxury Watch')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. ELECTRONICS & AUDIO -->
+        <div class="slider-box">
+            <div class="slider-head">Headphones & Accessories <a href="#">See more</a></div>
+            <div class="slider-row">
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="badge-container"><span class="badge">15% off</span></div>
+                    <div class="price"><sup>₹</sup>19,999</div>
+                    <div class="name">Sony Noise Cancelling Headphones</div>
+                    <button class="btn-add" onclick="addToCart('Sony Headphones')">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="price"><sup>₹</sup>599</div>
+                    <div class="name">Wireless Optical Mouse</div>
+                    <button class="btn-add" onclick="addToCart('Mouse')">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="price"><sup>₹</sup>45,999</div>
+                    <div class="name">HP Pavilion Gaming Laptop</div>
+                    <button class="btn-add" onclick="addToCart('HP Laptop')">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <div class="p-image"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=400&auto=format&fit=crop"></div>
+                    <div class="price"><sup>₹</sup>2,499</div>
+                    <div class="name">Bluetooth Portable Speaker</div>
+                    <button class="btn-add" onclick="addToCart('Speaker')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- End Main Container -->
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast">Item added to cart!</div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="back-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+            Back to top
+        </div>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Get to Know Us</h3>
+                <ul>
+                    <li>About Us</li>
+                    <li>Careers</li>
+                    <li>Press Releases</li>
+                    <li>SmartJoy Science</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li>Facebook</li>
+                    <li>Twitter</li>
+                    <li>Instagram</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Make Money with Us</h3>
+                <ul>
+                    <li>Sell on SmartJoy</li>
+                    <li>Protect and Build Your Brand</li>
+                    <li>SmartJoy Global Selling</li>
+                    <li>Become an Affiliate</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Let Us Help You</h3>
+                <ul>
+                    <li>COVID-19 and SmartJoy</li>
+                    <li>Your Account</li>
+                    <li>Returns Centre</li>
+                    <li>Help</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023-2024, SmartJoy Shop, Inc. or its affiliates
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let cartCount = 0;
+        const countElement = document.getElementById('count');
+        const toast = document.getElementById('toast');
+
+        function addToCart(itemName) {
+            // 1. Increment Count
+            cartCount++;
+            countElement.innerText = cartCount;
+
+            // 2. Animation Effect on Badge
+            countElement.style.transform = "scale(1.5)";
+            setTimeout(() => {
+                countElement.style.transform = "scale(1)";
+            }, 200);
+
+            // 3. Show Toast Notification
+            toast.innerText = `"${itemName}" added to Cart!`;
+            toast.className = "show";
+            
+            // Hide toast after 3 seconds
+            setTimeout(function(){ 
+                toast.className = toast.className.replace("show", ""); 
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
